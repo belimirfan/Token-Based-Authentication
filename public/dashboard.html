@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dashboard</title>
+</head>
+
+<body>
+
+    <h2>Dashboard</h2>
+
+    <button onclick="loadData()">Load Protected Data</button>
+
+    <p id="data"></p>
+
+    <script>
+
+        async function loadData() {
+
+            let token = localStorage.getItem("token");
+
+            let response = await fetch("/profile", {
+
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+
+            });
+
+            let text = await response.text();
+
+            document.getElementById("data").innerText = text;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
